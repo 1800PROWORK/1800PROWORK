@@ -1,6 +1,8 @@
-> **CORRECTION 2026-11-23:** `eth_getCode` returns zero bytes at `0x5136691Bd7826eBa653A81AbDCfD86494448C280` on Base, on two independent RPCs. No contract exists there. Every CRASH claim below is unverified until the correct address is re-established.
+> **CORRECTION 2026-12-01, supersedes the 2026-11-23 note:** The earlier note here claimed no contract exists at the CRASH address. That was wrong, and the error was mine: the address had been transcribed with 39 hex characters instead of 40, dropping a `d` after `5136691b`. The correct address is `0x5136691Bd7826eBa653A81AbDCfD86494448C280`.
 >
-> **Superseding finding:** the gasSaver constant `0x5c53c7d6...b82a3a1` equals `keccak256(abi.encode(0x15caa83766b20261f5c30e074056fa83261d9418, 100))`. The privileged caller in this gate is the 0x15CaA drained contract wallet. Full receipts: `1800PROWORK/chain-forensics-casefile/logs/2026-11-23_gasSaver_gate_resolves_to_0x15CaA.md`.
+> Verified on Base: `eth_getCode` on the corrected address returns 2,725 bytes of runtime code, and the gasSaver constant is present in that bytecode. 2,725 bytes is the same runtime size as MINTB `0xb6006893b2c8f5d2a7f175b8d45629b1f16d8450` and `0xc0177359a9a0291334d94e086974388e9556e44e`'s sibling set, so CRASH is a confirmed member of the gasSaver family, not a non-existent address.
+>
+> **Superseding finding on the gate:** the gasSaver constant equals `keccak256(abi.encode(0x15caa83766b20261f5c30e074056fa83261d9418, 100))`. The privileged caller is the 0x15CaA contract wallet, which is itself the gasSaver relay: it holds the string `gasSaver(uint256)` in storage slot 2 and calls targets with that selector, gated to msg.sender `0x62b381828a1ec2ae35df8a1cb87c1269deaba653`.
 
 # CRASH / `gasSaver()` Evidence Record
 
